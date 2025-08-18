@@ -1,6 +1,7 @@
 import React from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
+import ListaTarea from "./ListaTarea";
 
 const FormularioTarea = () => {
   return (
@@ -19,6 +20,7 @@ const FormularioTarea = () => {
           El campo de agregar una tarea no puede estar vacio
         </Form.Text>
       </Form>
+      <ListaTarea></ListaTarea>
     </section>
   );
 };
