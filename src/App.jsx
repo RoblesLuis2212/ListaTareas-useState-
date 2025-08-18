@@ -1,9 +1,13 @@
 import { useState } from "react";
+import Footer from "./components/Footer";
 
 function App() {
   return (
     <>
-      <h1>Hola Mundo!</h1>
+      <main className="container my-4">
+        <h1 className="text-center">Lista de tareas</h1>
+      </main>
+      <Footer></Footer>
     </>
   );
 }
