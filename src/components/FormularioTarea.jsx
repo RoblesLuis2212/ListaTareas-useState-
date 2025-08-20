@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 import ListaTarea from "./ListaTarea";
@@ -13,18 +13,18 @@ const FormularioTarea = () => {
     formState: { errors },
   } = useForm();
 
-  const [tareas, setTarea] = useState([]);
+  const [tarea, setTareas] = useState([]);
 
   const postValidacion = (data) => {
-    setTarea([...tareas, data.tarea]);
+    setTareas([...tarea, data.tarea]);
     reset();
   };
 
   const borrarTarea = (nombreTarea) => {
-    const tareaFiltrada = tareas.filter(
+    const tareasFiltradas = tarea.filter(
       (itemTarea) => itemTarea != nombreTarea
     );
-    setTarea(tareaFiltrada);
+    setTareas(tareasFiltradas);
   };
 
   return (
@@ -56,7 +56,7 @@ const FormularioTarea = () => {
         </Form.Group>
         <Form.Text className="text-danger">{errors.tarea?.message}</Form.Text>
       </Form>
-      <ListaTarea tarea={tareas} borrarTarea={borrarTarea}></ListaTarea>
+      <ListaTarea tarea={tarea} borrarTarea={borrarTarea}></ListaTarea>
     </section>
   );
 };
